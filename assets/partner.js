@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var S = window.S145;
-  var STATUS = { 'confirmed': '\u2714 confirmed', 'confirmed (Dex, Nov 21)': '\u2714 confirmed by Dex', 'linked from GTV Linktree (not on Dex list)': '\u25D0 via their Linktree, reach only', 'ours': 'our page' };
+  var STATUS = { 'confirmed': '\u2714 confirmed', 'confirmed (Dex, Nov 21)': '\u2714 confirmed by Dex', 'ours': 'our page' };
   function profileUrl(a) {
     var h = a.handle.replace(/^@/, '');
     if (a.platform === 'Instagram') return 'https://www.instagram.com/' + encodeURIComponent(h) + '/';
@@ -44,12 +44,26 @@
   }
   function acard(a) {
     var box = function (v, l) { return '<div><b>' + v + '</b><span>' + l + '</span></div>'; };
+    var o = a.official;
+    var officialBox = o ? ('<div class="screenline">' +
+      (a.display_name ? '<b>' + S.esc(a.display_name) + '</b> ' : '') +
+      S.bandBadge(o.official_band) + ' ' + S.reviewBadge(o.review_status) + S.rrExtra(o) +
+      (o.page_type ? '<div class="bline">' + S.esc(o.page_type) + '</div>' : '') +
+      '<div class="bline">' + S.esc(o.method || '') + (o.review_caveat ? ' ' + S.esc(o.review_caveat) : '') +
+      ' Public RR is shown below and is not this band.</div>' +
+      (o.former_handles_note ? '<div class="bline">' + S.esc(o.former_handles_note) + '</div>' : '') +
+      S.officialFacts(o) +
+      '</div>') : (a.platform === 'Instagram' ? '<div class="screenline">' + S.bandBadge(null) + ' ' + S.reviewBadge('Band data lacking — cannot screen') +
+      '<div class="bline">No official v1.2 IG-RR for this account yet. Public RR is not a band.</div></div>' : '');
+    var folLabel = 'FOLLOWERS' + (a._api ? ' (API)' : '') + (a._yt ? ' (AS OF ' + S.esc(a._yt.as_of) + ')' : '') +
+      (a.followers_source && !a._api ? ' (OFFICIAL)' : '');
+    var rrLabel = a._api ? 'PUBLIC RR (NOV 21, SCORE INPUT)' : (a.added_after_capture && (a.median_rr === null || a.median_rr === undefined) ? 'PUBLIC RR (NOT IN NOV 21 CAPTURE)' : 'PUBLIC RR');
     return '<section class="acard" style="--pc:' + S.PC[a.platform] + '"><div class="ahead"><span class="pchip">' + S.PAB[a.platform] + '</span>' +
       '<a class="ahandle" href="' + profileUrl(a) + '" target="_blank" rel="noopener noreferrer">' + S.esc(a.handle) + '</a>' +
-      '<span class="plat">' + S.esc(a.platform) + '</span><span class="astatus">' + S.esc(STATUS[a.status] || a.status) + '</span></div>' +
+      '<span class="plat">' + S.esc(a.platform) + '</span><span class="astatus">' + S.esc(STATUS[a.status] || a.status) + '</span></div>' + officialBox +
       (a._api ? '<div class="apiline"><b class="apitag">INSTAGRAM API</b> followers, total posts, per-post views, likes, comments, reach, shares and saves. Med. views, Public RR and posts/wk stay on the Nov 21 capture (score inputs).</div>' : '') +
-      '<div class="astats">' + box(a.followers_shown ? S.esc(a.followers_shown) : S.full(a.followers), 'FOLLOWERS' + (a._api ? ' (API)' : '') + (a._yt ? ' (AS OF ' + S.esc(a._yt.as_of) + ')' : '')) + box(a._api ? S.full(a.total_posts) : S.f(a.total_posts), 'TOTAL POSTS' + (a._api ? ' (API)' : '')) +
-      box(a.sampled ? String(a.sampled) : S.na(), 'SAMPLED') + box(S.f(a.median_views), a._api ? 'MED. VIEWS (NOV 21, SCORE INPUT)' : 'MED. VIEWS') + box(S.f(a.median_rr, 1), a._api ? 'PUBLIC RR (NOV 21, SCORE INPUT)' : 'PUBLIC RR') +
+      '<div class="astats">' + box(a.followers_shown ? S.esc(a.followers_shown) : S.full(a.followers), folLabel) + box(a._api ? S.full(a.total_posts) : S.f(a.total_posts), 'TOTAL POSTS' + (a._api ? ' (API)' : '')) +
+      box(a.sampled ? String(a.sampled) : S.na(), 'SAMPLED') + box(S.f(a.median_views), a._api ? 'MED. VIEWS (NOV 21, SCORE INPUT)' : 'MED. VIEWS') + box(S.f(a.median_rr, 1), rrLabel) +
       box(a.posts_per_week === null ? S.na() : a.posts_per_week.toFixed(1), 'POSTS/WK') + box(a.latest ? S.date(a.latest).replace(/, \d{4}$/, '') : S.na(), 'LATEST') +
       box(a.sampled ? String(a.hidden_likes) : S.na(), 'LIKES HIDDEN') + '</div>' +
       (a._api ? (function (A) { var t = A.views_30d !== null && A.views_30d !== undefined, L = t ? 'LAST 30 DAYS' : '28-DAY';
@@ -59,6 +73,8 @@
         (t ? '<div class="mline">28-day (API): views ' + S.full(A.views_28d) + ' \u00b7 reach ' + S.full(A.reach_28d) + ' \u00b7 engaged ' + S.full(A.accounts_engaged_28d) + '</div>' : ''); })(a._api) +
         '<div class="mline">' + S.sup('followers ' + (a._trk.followers_shown ? S.esc(a._trk.followers_shown) : S.full(a._trk.followers)) + ' \u00b7 total posts ' + S.full(a._trk.total_posts) +
         ' \u00b7 sampled posts total ' + S.full(a._trk.total_views) + ' views \u00b7 sampled engagement ' + S.full(a._trk.total_engagement)) + '</div>' : '') +
+      (a.followers_source ? '<div class="mline">' + S.esc(a.followers_source) + '</div>' : '') +
+      (a.added_note ? '<div class="mline">' + S.esc(a.added_note) + '</div>' : '') +
       (a._yt ? '<div class="mline">Subscribers ' + S.full(a._yt.subscribers) + ' as of ' + S.esc(a._yt.as_of_et || a._yt.as_of) + ' (' + S.esc(a._yt.source) + '). Nov 21 capture: ' + (a._ytcap.followers_shown ? S.esc(a._ytcap.followers_shown) : S.full(a._ytcap.followers)) + '.</div>' : '') +
       spark(a) + postTable(a) + '</section>';
   }
@@ -100,19 +116,23 @@
       p.not_scored.map(function (t) { return '<li>' + S.esc(t) + '</li>'; }).join('') + '</ul></div>' : '';
     var method = '<div class="panel" style="margin-top:20px"><div class="ptitle">HOW WE SCORED</div>' +
       '<div class="formula">Public RR = (Comments \u00d7 3 + Likes) \u00f7 Views \u00d7 1000</div>' +
-      '<div class="mline warn">Shares and saves are not public. Public RR is not comparable to internal IG-RR.</div>' +
+      '<div class="mline warn">Shares and saves are not public. Public RR is not comparable to internal IG-RR and is not a qualification band.</div>' +
+      '<div class="formula">Official IG-RR (Growth Plan v1.2) = (Comments \u00d7 3 + Shares \u00d7 3 + Saves \u00d7 2) \u00f7 Views \u00d7 1000</div>' +
+      '<div class="mline">Bands: Dim &lt;14.44 \u00b7 Steady 14.44\u2013&lt;23.36 \u00b7 Bright 23.36\u2013&lt;33.13 \u00b7 Outlier \u226533.13. Consider for review if the official band is above Dim. A missing official band stays unknown.</div>' +
       '<div class="mline">Sample: the last 10 to 14 posts per account. Pinned posts are left out.</div>' +
       '<div class="mline">A blank value shows as \u2014. It never counts as 0. Where YouTube showed comments with no count, RR counts 0 comments.</div>' +
       (n._api ? '<div class="mline warn">Instagram API (Dex, Nov 23): raw counts for @thatcloudstudio and @thatreasoningshow come from the Instagram API (' + S.esc(d.ig.source) +
         '). Net score, score parts, medians, Public RR and posts/wk are unchanged and still use the Nov 21 public capture, pending Dex\u2019s yes. Replaced values are shown as \u201c' + S.SUP + '\u201d.</div>' : '') + '</div>';
     document.getElementById('app').innerHTML = back +
       '<div class="top"><div class="kicker">' + (isBench ? 'OUR BENCHMARK' : 'PARTNER DASHBOARD') + ' \u00b7 ' + S.esc(p.short) + '</div><h1>' + S.esc(p.name) + '</h1>' +
-      '<div class="sub">Network view: all ' + n.accounts + ' scored page' + (n.accounts === 1 ? '' : 's') + ' together, then each page on its own.</div></div>' +
+      '<div class="sub">Network view: ' + p.accounts.length + ' page' + (p.accounts.length === 1 ? '' : 's') + ' listed' +
+      (p.accounts.length === n.accounts ? ', scored together, then each page on its own.' : ' (' + n.accounts + ' in the Nov 21 public-capture net score). Pages added after that capture are shown for official bands only.') + '</div></div>' +
       '<div class="hero"><div class="hhead"><img src="' + S.esc(p.avatar) + '" alt=""><div class="hname"><div class="cname big">' + S.esc(p.name) + '</div><div class="cniche">' +
       S.esc(p.niche) + ' \u00b7 ' + S.plats(p) + tags + '</div></div><div class="hscore"><div class="lv">NET SCORE</div><div class="big2">' + n.score + '</div>' + S.badge(n.tier) + '</div></div></div>' +
       (isBench && d.ig ? '<div class="section">ACCOUNT VIEWS (INSTAGRAM API)</div>' + S.acctBanners(d.ig) : '') +
       '<div class="section">' + (isBench && d.ig ? 'SAMPLED POSTS (SCORE SAMPLE)' : 'NETWORK TOTALS') + '</div>' + banners + glance +
       '<div class="two"><div class="panel"><div class="ptitle">SCORE PARTS (0-100)</div>' + subbars + '</div>' + fixes + '</div>' +
+      (p.q1_status ? '<div class="watch">' + S.esc(p.q1_status) + '</div>' : '') +
       (p.watch ? '<div class="watch">\u25B6 ' + S.esc(p.watch) + '</div>' : '') +
       '<div class="section">PAGES</div><div class="pages">' + p.accounts.map(acard).join('') + p.pending.map(pcard).join('') + '</div>' +
       ns + method + S.foot(d);

@@ -131,3 +131,14 @@ table.st{width:100%;border-collapse:collapse;font-size:12px}
 .sup{display:inline-block;color:#8fa3c7;font-size:11px;opacity:.85}
 .was{color:#6f86b8;font-size:9px}
 .apiline{font-size:11px;color:#8fb0e8;margin:6px 0 8px}
+
+/* Proposed 2026-12-04: official v1.2 band + review status. Do not style these as net-score tiers. */
+.screenline { margin: 10px 0 4px; font-size: 13px; line-height: 1.45; }
+.screenline b { color: #fff; }
+.screenline .bline { margin-top: 4px; opacity: .85; font-size: 12px; }
+.screenpanel .ul li { overflow-wrap: break-word; }
+.screenpanel { margin: 16px 0 8px; }
+.review { display: inline-block; padding: 2px 8px; margin: 0 4px 0 0; border-radius: 999px; background: var(--rc, #4a5568); color: #fff; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.tier.band { letter-spacing: .06em; }
+.tier.band.none { --tc: #8fa3c7; opacity: .85; }
+.rrv { font-variant-numeric: tabular-nums; font-weight: 700; }
