@@ -48,7 +48,7 @@
       '<a class="ahandle" href="' + profileUrl(a) + '" target="_blank" rel="noopener noreferrer">' + S.esc(a.handle) + '</a>' +
       '<span class="plat">' + S.esc(a.platform) + '</span><span class="astatus">' + S.esc(STATUS[a.status] || a.status) + '</span></div>' +
       (a._api ? '<div class="apiline"><b class="apitag">INSTAGRAM API</b> followers, total posts, per-post views, likes, comments, reach, shares and saves. Med. views, Public RR and posts/wk stay on the Nov 21 capture (score inputs).</div>' : '') +
-      '<div class="astats">' + box(a.followers_shown ? S.esc(a.followers_shown) : S.full(a.followers), 'FOLLOWERS' + (a._api ? ' (API)' : '')) + box(a._api ? S.full(a.total_posts) : S.f(a.total_posts), 'TOTAL POSTS' + (a._api ? ' (API)' : '')) +
+      '<div class="astats">' + box(a.followers_shown ? S.esc(a.followers_shown) : S.full(a.followers), 'FOLLOWERS' + (a._api ? ' (API)' : '') + (a._yt ? ' (AS OF ' + S.esc(a._yt.as_of) + ')' : '')) + box(a._api ? S.full(a.total_posts) : S.f(a.total_posts), 'TOTAL POSTS' + (a._api ? ' (API)' : '')) +
       box(a.sampled ? String(a.sampled) : S.na(), 'SAMPLED') + box(S.f(a.median_views), a._api ? 'MED. VIEWS (NOV 21, SCORE INPUT)' : 'MED. VIEWS') + box(S.f(a.median_rr, 1), a._api ? 'PUBLIC RR (NOV 21, SCORE INPUT)' : 'PUBLIC RR') +
       box(a.posts_per_week === null ? S.na() : a.posts_per_week.toFixed(1), 'POSTS/WK') + box(a.latest ? S.date(a.latest).replace(/, \d{4}$/, '') : S.na(), 'LATEST') +
       box(a.sampled ? String(a.hidden_likes) : S.na(), 'LIKES HIDDEN') + '</div>' +
@@ -59,6 +59,7 @@
         (t ? '<div class="mline">28-day (API): views ' + S.full(A.views_28d) + ' \u00b7 reach ' + S.full(A.reach_28d) + ' \u00b7 engaged ' + S.full(A.accounts_engaged_28d) + '</div>' : ''); })(a._api) +
         '<div class="mline">' + S.sup('followers ' + (a._trk.followers_shown ? S.esc(a._trk.followers_shown) : S.full(a._trk.followers)) + ' \u00b7 total posts ' + S.full(a._trk.total_posts) +
         ' \u00b7 sampled posts total ' + S.full(a._trk.total_views) + ' views \u00b7 sampled engagement ' + S.full(a._trk.total_engagement)) + '</div>' : '') +
+      (a._yt ? '<div class="mline">Subscribers ' + S.full(a._yt.subscribers) + ' as of ' + S.esc(a._yt.as_of_et || a._yt.as_of) + ' (' + S.esc(a._yt.source) + '). Nov 21 capture: ' + (a._ytcap.followers_shown ? S.esc(a._ytcap.followers_shown) : S.full(a._ytcap.followers)) + '.</div>' : '') +
       spark(a) + postTable(a) + '</section>';
   }
   function pcard(x) {

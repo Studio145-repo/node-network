@@ -121,6 +121,22 @@
       n._api = true;
     });
   };
+  /* Dated YouTube subscriber count from data/youtube.json (one field, with an as-of date) over the capture value. */
+  S.applyYT = function (d, yt) {
+    if (!yt || yt.subscribers === null || yt.subscribers === undefined) return;
+    d.yt = yt;
+    Object.keys(d.partners).forEach(function (slug) {
+      var p = d.partners[slug], hit = false;
+      p.accounts.forEach(function (a) {
+        if (a.platform !== 'YouTube' || String(a.handle).toLowerCase() !== String(yt.handle).toLowerCase()) return;
+        hit = true;
+        a._ytcap = { followers: a.followers, followers_shown: a.followers_shown };
+        a._yt = yt;
+        a.followers = yt.subscribers; a.followers_shown = null;
+      });
+      if (hit) p.network.total_followers = p.accounts.reduce(function (s, a) { return s + (a.followers || 0); }, 0);
+    });
+  };
   S.SUP = 'Tracker, superseded by API';
   /* Account-level views for a period, straight from Instagram Insights. These are the numbers to compare
      with the Instagram app; sampled-post totals are a different thing and are labelled as such. */
@@ -142,9 +158,12 @@
   S.load = function (cb) {
     var ig = fetch('data/ig_api.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var yt = fetch('data/youtube.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     fetch('data/network.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { return ig.then(function (x) { S.applyIG(d, x); return d; }); })
+      .then(function (d) { return yt.then(function (y) { S.applyYT(d, y); return d; }); })
       .then(cb)
       .catch(function (e) {
         document.getElementById('app').innerHTML = '<div class="err">Could not load data/network.json (' + S.esc(e.message) +
