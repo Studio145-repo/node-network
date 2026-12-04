@@ -1,0 +1,131 @@
+{
+ "as_of": "2026-12-04",
+ "timezone": "America/Toronto",
+ "rule": "Growth Plan v1.2 weighted IG-RR (Dex approved 2026-11-07; screening confirmed Dex 2026-12-04). Consider for review if official band is Steady, Bright, or Outlier (above Dim). Dim = not qualifiable for now. Pages without an official band cannot be screened. Public RR and net-score/tiers are not used for screening. RZA's proposed resonance rule is not adopted policy. Slots and rights are follow-up after review, not blockers to entering review.",
+ "formula": "(Comments × 3 + Shares × 3 + Saves × 2) / Views × 1000",
+ "thresholds": {
+  "Dim": "<14.44",
+  "Steady": "14.44 to <23.36",
+  "Bright": "23.36 to <33.13",
+  "Outlier": ">=33.13"
+ },
+ "accounts": {
+  "@thatnimbusstudio": {
+   "platform": "Instagram",
+   "page_type": "Own page",
+   "official_rr": 20.41,
+   "official_band": "Steady",
+   "review_status": "Consider for review",
+   "method": "Official proposed page method: median of 28 eligible reels (age >= 14 days, posts Oct 30–Nov 15, complete metrics).",
+   "views": {
+    "lifetime_sum_tracked_reels": 125060,
+    "lifetime_sum_reels_n": 44,
+    "lifetime_sum_as_of": "2026-11-29",
+    "week_account_views": 47542,
+    "week_window": "2026-11-14 to 2026-11-21",
+    "week_source_date": "2026-11-21 1:15 AM America/Toronto",
+    "note": "Do not add or swap the lifetime sum and the 7-day account figure. Not sponsor views."
+   },
+   "followers": 275,
+   "followers_as_of": "2026-11-21",
+   "followers_note": "Janus week report (net +18 in 7 days). Point-in-time follower count, not views.",
+   "source": "TCS Clip Albums Tracker IG Snapshots, Janus IG API 2026-11-29 (IG_Stats_Stratus_Nimbus_Nov2026.csv); marketing@ email from Janus, week of Nov 16–20, 2026 (Gmail 1a1fcbee8d5eb3dd).",
+   "public_rr": null,
+   "public_rr_note": "Not in the Nov 21 dashboard public roster; do not invent a Public RR.",
+   "eligible_reels": 28
+  },
+  "@thatstratusstudio": {
+   "platform": "Instagram",
+   "page_type": "Own page",
+   "official_rr": 9.32,
+   "official_band": "Dim",
+   "review_status": "Not qualifiable for now",
+   "method": "Official proposed page method: median of 29 eligible reels (age >= 14 days, posts Oct 30–Nov 15, complete metrics).",
+   "views": {
+    "lifetime_sum_tracked_reels": 241702,
+    "lifetime_sum_reels_n": 50,
+    "lifetime_sum_as_of": "2026-11-29",
+    "week_account_views": 82776,
+    "week_window": "2026-11-14 to 2026-11-21",
+    "week_source_date": "2026-11-21 1:15 AM America/Toronto",
+    "note": "Do not add or swap the lifetime sum and the 7-day account figure. Not sponsor views."
+   },
+   "followers": 134,
+   "followers_as_of": "2026-11-21",
+   "followers_note": "Janus week report (net +45 in 7 days) and Nov 21 public capture (same figure).",
+   "source": "TCS Clip Albums Tracker IG Snapshots, Janus IG API 2026-11-29; Janus week email 2026-11-21 1:15 AM America/Toronto (Gmail 1a1fcbee8d5eb3dd).",
+   "public_rr": 31.4,
+   "public_rr_note": "Nov 21 public-capture Public RR 31.4 is NOT the official band and must not override Dim 9.32.",
+   "eligible_reels": 29
+  },
+  "@thatcloudstudio": {
+   "platform": "Instagram",
+   "page_type": "Own page",
+   "official_rr": 22.79,
+   "official_band": "Steady",
+   "review_status": "Consider for review",
+   "review_caveat": "n=12; 30-day window vs a Nov 29 as-of date is not fully met (snaps as of 2026-11-07; newest eligible post 2026-10-13).",
+   "method": "Median of 12 reels with age >= 14 days and a scored IG-RR v0.1 DRAFT value, TCS tracker snaps as of 2026-11-07. Official page band has not been recomputed from the 29 Nov API pull.",
+   "views": {
+    "account_views_30d": 629828,
+    "reach_30d": 199614,
+    "as_of": "2026-11-29 7:09 AM ET",
+    "window": "2026-10-30 8:09 ET to 2026-11-29 7:09 ET",
+    "source": "data/ig_api.json, Graph API v21.0",
+    "note": "Account-level Insights, not a sampled-post sum, not sponsor views. Supersedes the 389,248 tracker lifetime sum as the headline verified account-views figure."
+   },
+   "followers": 12143,
+   "followers_as_of": "2026-11-29 7:09 AM ET",
+   "source": "Band: TCS Clip Albums Tracker snaps 2026-11-07. Views/followers: ig_api.json pulled 2026-11-29 7:09 AM ET.",
+   "public_rr": 28.9,
+   "public_rr_note": "Nov 21 public-capture Public RR 28.9 is NOT the official band.",
+   "eligible_reels": 12
+  },
+  "@thatcloud2": {
+   "platform": "Instagram",
+   "page_type": "Own page",
+   "official_rr": 45.04,
+   "official_band": "Outlier",
+   "review_status": "Consider for review",
+   "review_caveat": "Official 30-day page median is not yet computable; 45.04 uses the official formula on week account totals only (Nov 21–27, 2026).",
+   "method": "Official weighted formula on week totals: (37×3 + 743×3 + 201×2) / 60,882 × 1000. Nathan RRv2 16.1 is unweighted + legacy and is not the official band.",
+   "views": {
+    "week_account_views": 60882,
+    "week_window": "2026-11-21 to 2026-11-27",
+    "source": "Nathan Dariya Resonance Report, email 2026-11-28 9:23 AM America/Toronto (Gmail 1a2228a320da30a8)",
+    "note": "Week account totals, not per-post sums. Not sponsor views."
+   },
+   "followers": 935,
+   "followers_as_of": "Week Nov 21–27, 2026 report (email 2026-11-28 9:23 AM America/Toronto)",
+   "source": "Gmail message 1a2228a320da30a8",
+   "public_rr": null,
+   "public_rr_note": "No Public RR in the Nov 21 capture (views not public on most posts)."
+  },
+  "@thatreasoningshow": {
+   "platform": "Instagram",
+   "page_type": "Own page — Studio 145’s own platform for our show (Dex, 2026-12-04)",
+   "official_rr": null,
+   "official_band": null,
+   "review_status": "Band data lacking — cannot screen",
+   "method": "Official page median has not been computed. The API overlay does not recompute scores. Do not use Public RR 26.6 (1 post) or historical Walkity tracker bands.",
+   "views": {
+    "account_views_30d": 66004,
+    "reach_30d": 26273,
+    "as_of": "2026-11-29 7:09 AM ET",
+    "window": "2026-10-30 8:09 ET to 2026-11-29 7:09 ET",
+    "source": "data/ig_api.json, Graph API v21.0",
+    "note": "Account-level Insights, not a sampled-post sum, not sponsor views. Do not double-count Reasoning-album clips already on Stratus/Nimbus/flagship."
+   },
+   "followers": 899,
+   "followers_as_of": "2026-11-29 7:09 AM ET",
+   "source": "ig_api.json pulled 2026-11-29 7:09 AM ET. Classification and Walkity rename: Dex, 2026-12-04.",
+   "former_handles": [
+    "@thatwalkitytalkstudio",
+    "@walkitytalk"
+   ],
+   "former_handles_note": "Per Dex, 4 Dec 2026: Walkity Talk is no longer a client; it has been changed to That Reasoning Show. Former handles are not separate nodes. Historical Walkity tracker figures are not this handle’s official band or verified views. Apparel-exclusion is not a live rule.",
+   "public_rr": 26.6,
+   "public_rr_note": "Nov 21 public-capture Public RR 26.6 rests on 1 scored post. NOT official IG-RR."
+  }
+ }
+}
